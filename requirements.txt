@@ -1,0 +1,26 @@
+# Install with `uv pip install -r requirements.txt`, NOT `uv pip sync` —
+# sync was observed pruning real transitive deps this file relies on
+# (cffi's own pycparser dependency, specifically) as if they were unlisted
+# cruft. Plain `install` resolves and keeps them correctly.
+
+# Orchestrator (Process 1)
+websockets
+python-dotenv
+sounddevice
+cffi    # sounddevice's hard dependency — pinned explicitly, not left implicit
+numpy
+supabase
+
+# Task engine + sim (Processes 2 & 3)
+mujoco
+glfw    # mujoco.viewer imports this unconditionally, even for headless=True
+pandas
+
+# Audio test tooling (RQ1/RQ2)
+# sounddevice already listed above (orchestrator uses it too, for mic/speaker I/O)
+
+# Admin API (4th process — admin_api/)
+fastapi
+uvicorn
+# supabase already listed above (shared client library, every backend
+# process uses it)

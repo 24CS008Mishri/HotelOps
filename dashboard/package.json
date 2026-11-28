@@ -1,0 +1,36 @@
+{
+  "name": "dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "sync-sim": "node scripts/sync-sim-assets.mjs",
+    "predev": "node scripts/sync-sim-assets.mjs",
+    "prebuild": "node scripts/sync-sim-assets.mjs",
+    "selfcheck:engine": "npm run sync-sim && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/engine-selfcheck.mts",
+    "selfcheck:tools": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/node-ts-hooks.mjs scripts/tools-selfcheck.mts",
+    "e2e:call": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/node-ts-hooks.mjs scripts/call-e2e.mts"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "^3.14.0",
+    "@supabase/supabase-js": "^2.116.0",
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
